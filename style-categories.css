@@ -1,0 +1,480 @@
+/* ===== Feuille de style commune aux 3 pages de catégories (thème sombre) ===== */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+/* ---------- 0. Couleurs (variables) ---------- */
+:root {
+    --fond: #0B0B0D;
+    --carte: #17171B;
+    --bordure: #26262C;
+    --texte: #F4F4F6;
+    --gris: #9A9AA6;
+    --rose: #FF9FCB;
+    --jaune: #FFE97A;
+    --vert: #A6F39A;
+    --accent: var(--rose);
+}
+
+/* Chaque catégorie change seulement la couleur d'accent */
+.disparition    { --accent: var(--rose); }
+.transformation { --accent: var(--jaune); }
+.emergents      { --accent: var(--vert); }
+
+/* ---------- 1. Base ---------- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    background-color: var(--fond);
+    background-image:
+        radial-gradient(ellipse 70% 45% at 15% 0%, #2B1822 0%, transparent 70%),
+        radial-gradient(ellipse 60% 40% at 90% 5%, #16201A 0%, transparent 70%);
+    background-repeat: no-repeat;
+    color: var(--texte);
+    line-height: 1.6;
+    padding: 28px 40px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+img { max-width: 100%; }
+ul { list-style: none; }
+
+/* ---------- 2. Grands blocs ---------- */
+header, nav, footer, .contenu {
+    width: 100%;
+    max-width: 1240px;
+}
+
+h2 {
+    font-size: 42px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.15;
+    margin-bottom: 20px;
+}
+
+h2::after {
+    content: "";
+    display: block;
+    width: 56px;
+    height: 4px;
+    margin-top: 12px;
+    background-color: var(--accent);
+    border-radius: 3px;
+}
+
+/* ---------- 3. En-tête ---------- */
+header {
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
+    margin-bottom: 80px;
+}
+
+.marque { display: flex; align-items: center; gap: 12px; height: 44px; }
+.marque img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+.marque span { font-size: 21px; font-weight: 700; }
+
+.bandeau {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 56px;
+    text-align: center;
+}
+
+.bandeau-texte {
+    width: 100%;
+    max-width: 760px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.bandeau-texte p {
+    margin-top: 24px;
+    max-width: 620px;
+    font-size: 19px;
+    color: var(--gris);
+}
+
+.etiquette {
+    display: inline-block;
+    margin-bottom: 30px;
+    padding: 8px 24px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #FFFFFF;
+    background-color: #1E1E23;
+    border: 1px solid #34343B;
+    box-shadow: 0 0 0 7px #121215, 0 0 0 8px #2A2A30;
+}
+
+/* Titre : haut en blanc, bas dans la couleur de la catégorie */
+h1 {
+    max-width: 680px;
+    font-size: 68px;
+    font-weight: 800;
+    letter-spacing: -2px;
+    line-height: 1.08;
+    background-image: linear-gradient(180deg, #FFFFFF 42%, var(--accent) 58%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+h1::before { content: none; }
+
+.bandeau img {
+    width: 440px;
+    border-radius: 32px;
+    background-color: var(--accent);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+    transition: transform 0.4s;
+}
+.bandeau img:hover { transform: rotate(-2deg) scale(1.04); }
+
+/* ---------- 4. Menu (placé en haut, à côté du logo) ---------- */
+nav {
+    position: absolute;
+    top: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 80px);
+    height: 44px;
+}
+
+nav ul {
+    position: relative;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+nav a {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 25px;
+    font-size: 15px;
+    color: #D8D8DE;
+    text-decoration: none;
+    transition: color 0.3s, background-color 0.3s, transform 0.3s;
+}
+nav a:hover {
+    color: var(--accent);
+    background-color: rgba(255, 255, 255, 0.06);
+    transform: translateY(-2px);
+}
+
+nav li:first-child a { color: var(--accent); }
+
+/* Le dernier lien devient un bouton à droite */
+nav li:last-child { position: absolute; right: 0; }
+nav li:last-child a {
+    padding: 10px 26px;
+    border: 1.5px solid #3A3A42;
+    font-weight: 600;
+    color: #FFFFFF;
+}
+nav li:last-child a:hover { border-color: var(--accent); }
+
+/* ---------- 5. Contenu : sections + aside ---------- */
+.contenu { display: flex; align-items: flex-start; gap: 32px; margin-bottom: 70px; }
+.principal { width: 70%; display: flex; flex-direction: column; gap: 80px; }
+
+aside {
+    width: 30%;
+    position: sticky;
+    top: 20px;
+    padding: 28px;
+    background-color: var(--carte);
+    border: 1px solid var(--bordure);
+    border-radius: 28px;
+}
+aside h2, aside h3 { font-size: 24px; font-weight: 700; margin-bottom: 18px; }
+aside h2::after { display: none; }
+aside iframe {
+    display: block;
+    width: 100%;
+    height: 200px;
+    border: none;
+    border-radius: 20px;
+    background-color: #222227;
+}
+aside p { margin-top: 14px; font-size: 14px; color: var(--gris); }
+
+/* ---------- 6. Présentation : 3 cartes ---------- */
+#presentation { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; }
+#presentation h2, #presentation > p { width: 100%; }
+#presentation > p { font-size: 18px; color: var(--gris); }
+
+.carte {
+    width: 31%;
+    padding: 16px 16px 24px;
+    background-color: var(--carte);
+    border: 1px solid var(--bordure);
+    border-radius: 28px;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+.carte:hover {
+    transform: translateY(-8px);
+    border-color: var(--accent);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+.carte img {
+    display: block;
+    width: 100%;
+    margin-bottom: 16px;
+    border-radius: 18px;
+    background-color: #111114;
+}
+.carte h3 { margin: 0 4px 8px; font-size: 19px; font-weight: 600; }
+.carte p { margin: 0 4px; font-size: 15px; color: var(--gris); }
+
+/* ---------- 7. Liste des métiers ---------- */
+#metiers { display: flex; flex-direction: column; gap: 18px; }
+
+.metier {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 22px 26px;
+    background-color: var(--carte);
+    border: 1px solid var(--bordure);
+    border-radius: 28px;
+    transition: transform 0.3s, border-color 0.3s;
+}
+.metier:hover { transform: translateX(8px); border-color: var(--accent); }
+
+/* Le numéro dans une pastille ronde */
+.metier::before {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    font-size: 17px;
+    font-weight: 700;
+    background-color: var(--accent);
+    color: #141416;
+}
+.metier:nth-of-type(1)::before { content: "01"; }
+.metier:nth-of-type(2)::before { content: "02"; }
+.metier:nth-of-type(3)::before { content: "03"; }
+
+.metier-texte h3 { font-size: 21px; font-weight: 600; }
+.metier-texte p { font-size: 15px; color: var(--gris); }
+
+.techno {
+    margin-left: auto;
+    width: 180px;
+    padding: 10px 16px;
+    border-radius: 18px;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.4;
+    background-color: var(--accent);
+    color: #141416;
+}
+
+.note {
+    padding: 18px 22px;
+    border: 1.5px dashed var(--accent);
+    border-radius: 20px;
+    font-size: 14px;
+    color: #C9C9D1;
+    background-color: transparent;
+}
+.note strong { color: #FFFFFF; }
+
+/* ---------- 7b. Compétences à acquérir ---------- */
+#competences > p { margin-bottom: 20px; font-size: 18px; color: var(--gris); }
+
+#competences ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+#competences li {
+    width: 48%;
+    padding: 18px 22px;
+    background-color: var(--carte);
+    border: 1px solid var(--bordure);
+    border-radius: 22px;
+    transition: transform 0.3s, border-color 0.3s;
+}
+#competences li:hover { transform: translateY(-4px); border-color: var(--accent); }
+
+#competences strong { display: block; font-size: 17px; color: var(--accent); }
+#competences strong::before { content: "✓ "; }
+#competences span { font-size: 15px; color: var(--gris); }
+
+/* ---------- 8. Pied de page ---------- */
+footer { padding-top: 50px; border-top: 1px solid var(--bordure); }
+footer h2 { font-size: 28px; }
+footer h2::after { display: none; }
+
+footer ul { display: flex; flex-wrap: wrap; gap: 14px; }
+
+footer a {
+    display: inline-block;
+    padding: 10px 22px;
+    border: 1.5px solid #34343B;
+    border-radius: 25px;
+    font-size: 14px;
+    color: #E4E4EA;
+    text-decoration: none;
+    transition: border-color 0.3s, color 0.3s, transform 0.3s;
+}
+footer a:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-3px); }
+footer p { margin-top: 28px; font-size: 14px; color: #6E6E7A; }
+
+/* ---------- 9. Décorations (pseudo-éléments : aucun HTML ajouté) ---------- */
+body::before, body::after,
+header::before, header::after,
+.bandeau::before, .bandeau::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+}
+
+body::before {          /* cercle à gauche */
+    top: 255px; left: 7%;
+    width: 150px; height: 150px;
+    border: 2px solid #2A2A30;
+    border-radius: 50%;
+}
+body::after {           /* ovale à droite */
+    top: 180px; right: 6%;
+    width: 190px; height: 128px;
+    border: 2px solid #2A2E2A;
+    border-radius: 50%;
+}
+header::before {        /* étoile verte */
+    content: "✦";
+    top: 175px; left: 14%;
+    font-size: 42px;
+    color: var(--vert);
+}
+header::after {         /* étoile jaune */
+    content: "✸";
+    top: 280px; right: 8.5%;
+    font-size: 90px;
+    line-height: 1;
+    color: var(--jaune);
+}
+.bandeau::before {      /* astérisque rose */
+    content: "✱";
+    top: 510px; left: 12%;
+    font-size: 64px;
+    color: var(--rose);
+}
+.bandeau::after {       /* petit point rose */
+    top: 670px; right: 10%;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background-color: var(--rose);
+}
+
+/* ============================================================
+   ANIMATIONS (@keyframes)
+   ============================================================ */
+
+/* Un @keyframes décrit les étapes d'une animation et lui donne un nom. */
+@keyframes apparition {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes flotter {
+    0%   { top: 0; }
+    50%  { top: -12px; }
+    100% { top: 0; }
+}
+
+@keyframes briller {
+    0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    50%      { transform: scale(1.3) rotate(20deg); opacity: 0.6; }
+}
+
+@keyframes glisser {
+    from { opacity: 0; transform: translateX(-40px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+/* On applique ensuite l'animation avec la propriété "animation". */
+.bandeau-texte { animation: apparition 1s ease-out; }
+
+.bandeau img {
+    position: relative;
+    animation: flotter 4s ease-in-out infinite;
+}
+
+header::before { animation: briller 2.5s ease-in-out infinite; }
+header::after  { animation: briller 3.5s ease-in-out infinite; }
+
+.carte { animation: apparition 0.8s ease-out backwards; }
+.carte:nth-of-type(2) { animation-delay: 0.2s; }
+.carte:nth-of-type(3) { animation-delay: 0.4s; }
+
+.metier { animation: glisser 0.8s ease-out backwards; }
+.metier:nth-of-type(2) { animation-delay: 0.2s; }
+.metier:nth-of-type(3) { animation-delay: 0.4s; }
+
+/* ============================================================
+RESPONSIVE (media queries)
+   ============================================================ */
+
+/* Tablettes et petits écrans : largeur de 900 px ou moins */
+@media (max-width: 900px) {
+    body { padding: 16px 16px 30px; }
+
+    nav {
+        position: static;
+        transform: none;
+        width: 100%;
+        height: auto;
+        order: -1;              /* le menu passe en haut de la page */
+        margin-bottom: 16px;
+    }
+    nav ul { flex-wrap: wrap; gap: 6px; }
+    nav li:last-child { position: static; }
+
+    header { gap: 36px; margin-bottom: 50px; }
+    h1 { font-size: 46px; }
+    h2 { font-size: 34px; }
+    .bandeau img { width: 80%; }
+
+    .contenu { flex-direction: column; }
+    .principal { width: 100%; gap: 60px; }
+    aside { width: 100%; position: static; }
+
+    body::before, body::after,
+    header::before, header::after,
+    .bandeau::before, .bandeau::after { display: none; }
+}
+
+/* Téléphones : largeur de 600 px ou moins */
+@media (max-width: 600px) {
+    h1 { font-size: 36px; letter-spacing: -1px; }
+    h2 { font-size: 28px; }
+
+    .bandeau img { width: 100%; }
+    .carte { width: 100%; }
+
+    .metier { flex-direction: column; align-items: flex-start; }
+    .techno { margin-left: 0; width: 100%; }
+
+    #competences li { width: 100%; }
+}
